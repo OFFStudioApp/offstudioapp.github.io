@@ -186,6 +186,7 @@ button.del{display:block;width:100%;margin-top:10px;padding:13px;border-radius:1
     </div>
     <div class="card"><h2>Turnos del día</h2><div id="d-turnos" class="wrap"></div></div>
     <div class="card"><h2>Pago a barberos</h2><div class="muted" id="d-stxt"></div><div id="d-barb" class="wrap"></div></div>
+    <div class="card" id="d-soc-card"><h2>Socios · Palermo</h2><div class="muted">Cortes de Julian: 80% Julian / 20% Lucca. Cortes de los barberos: 25% Julian / 25% Lucca. Productos quedan para la barbería.</div><div id="d-soc" class="wrap"></div></div>
     <div class="card"><h2>Por sucursal</h2><div id="d-suc" class="wrap"></div></div>
     <div class="card"><h2>Ventas del día</h2><div class="muted">Tocá un barbero para ver sus ventas y cuánto hizo.</div><div class="opts" id="d-vsel"></div><div id="d-vres"></div><div id="d-ventas" class="wrap"></div></div>
   </main>
@@ -273,7 +274,7 @@ var BS=JSON.parse(localStorage.getItem('offB')||'null'),V={tipo:'Servicio',servi
 function bcall(data){data.usuario=BS.u;data.clave=BS.p;return post('offstudio-barberos-api',data);}
 function bPintar(d){
   var b=d.barbero||{};
-  el('b-title').innerHTML='HOLA, '+esc(String(b.nombre||'').toUpperCase())+'<small>'+esc(b.sucursal)+' · '+esc(b.comision)+'% servicios · 10% productos</small>';
+  el('b-title').innerHTML='HOLA, '+esc(String(b.nombre||'').toUpperCase())+'<small>'+esc(b.sucursal)+' · '+esc(b.comision)+'% servicios · '+esc(b.comision_productos==null?10:b.comision_productos)+'% productos</small>';
   el('b-df').textContent=money(d.dia.facturado);el('b-dc').textContent=d.dia.cantidad+' ventas';
   el('b-dg').textContent=money(d.dia.cobra);el('b-dp').textContent=money(d.dia.comision)+' comisión + '+money(d.dia.propinas)+' propinas';
   el('b-sf').textContent=money(d.sem.facturado);el('b-sc').textContent=d.semana_texto;
@@ -333,8 +334,15 @@ function dPintar(d){
   el('d-ks').textContent=money(tS.facturado);el('d-ksl').textContent='Queda al local '+money(tS.local);
   el('d-kp').textContent=money(tS.a_pagar);
   el('d-turnos').innerHTML=table(['Hora','Sucursal','Barbero','Cliente','Servicio','WhatsApp'],turnos.map(function(t){return [esc(t.hora),esc(t.sucursal),esc(t.barbero),esc(t.cliente),esc(t.servicio),t.telefono?'<a href="https://wa.me/'+esc(t.telefono)+'" target="_blank" rel="noopener">'+esc(t.telefono)+'</a>':''];}))||'<div class="muted">No hay turnos este día.</div>';
-  el('d-barb').innerHTML=table(['Barbero','%','Hoy','Semana','Comisión','Propinas','<b>Pagar</b>'],barbs.map(function(b){return [esc(b.nombre)+'<br><span class="muted">'+esc(b.sucursal)+'</span>',b.comision+'%',money(b.dia.facturado),money(b.semana.facturado),money(b.semana.comision),money(b.semana.propinas),'<b>'+money(b.semana.a_pagar)+'</b>'];}))||'<div class="muted">Sin barberos.</div>';
+  el('d-barb').innerHTML=table(['Barbero','%','Hoy','Semana','Comisión','Propinas','<b>Pagar</b>'],barbs.map(function(b){return [esc(b.nombre)+(b.duenio?' (dueño)':'')+'<br><span class="muted">'+esc(b.sucursal)+'</span>',b.comision+'%',money(b.dia.facturado),money(b.semana.facturado),money(b.semana.comision),money(b.semana.propinas),'<b>'+money(b.semana.a_pagar)+'</b>'];}))||'<div class="muted">Sin barberos.</div>';
   el('d-suc').innerHTML=table(['Sucursal','Hoy','Semana','Comisiones','Queda al local'],sucs.map(function(s){return [esc(s.sucursal),money(s.dia.facturado),money(s.semana.facturado),money(s.semana.comision),money(s.semana.local)];}));
+  var so=d.socios;
+  if(so&&(DSUC==='Todas'||DSUC===so.sucursal)){
+    el('d-soc-card').classList.remove('hidden');
+    var sd=so.dia,ss=so.semana;
+    el('d-soc').innerHTML='<div class="kpis"><div class="kpi big2"><span>'+esc(so.socio1)+' · semana</span><b>'+money(ss.julian.total)+'</b><em>'+money(ss.julian.de_sus_cortes)+' sus cortes (80%) + '+money(ss.julian.de_barberos)+' barberos (25%)'+(ss.julian.propinas?' · + '+money(ss.julian.propinas)+' propinas':'')+'<br>Hoy: '+money(sd.julian.total)+'</em></div><div class="kpi big2"><span>'+esc(so.socio2)+' · semana</span><b>'+money(ss.luca.total)+'</b><em>'+money(ss.luca.de_julian)+' cortes de '+esc(so.socio1)+' (20%) + '+money(ss.luca.de_barberos)+' barberos (25%)<br>Hoy: '+money(sd.luca.total)+'</em></div></div>'+
+      table(['','Hoy','Semana'],[['Cortes de '+esc(so.socio1),money(sd.cortes_julian),money(ss.cortes_julian)],['Cortes de los barberos',money(sd.cortes_barberos),money(ss.cortes_barberos)],['<b>'+esc(so.socio1)+'</b>','<b>'+money(sd.julian.total)+'</b>','<b>'+money(ss.julian.total)+'</b>'],['<b>'+esc(so.socio2)+'</b>','<b>'+money(sd.luca.total)+'</b>','<b>'+money(ss.luca.total)+'</b>']]);
+  }else{el('d-soc-card').classList.add('hidden');}
   dVentas(barbs,ventas);
 }
 function dKey(b){return b.nombre+'|'+b.sucursal;}
