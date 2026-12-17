@@ -211,6 +211,7 @@ button.del{display:block;width:100%;margin-top:10px;padding:13px;border-radius:1
       <div id="b-clisel" class="cli-sel hidden"></div>
       <input id="b-cli" placeholder="Buscá por nombre o últimos números del teléfono" autocomplete="off">
       <div id="b-clilist" class="cli-list hidden"></div>
+      <div id="b-wtel" class="hidden"><input id="b-clitel" type="tel" inputmode="tel" placeholder="WhatsApp del cliente nuevo (ej: 11 2345 6789)" autocomplete="off"><div class="muted" style="font-size:12px;margin-top:4px">Con el WhatsApp lo guardamos como cliente y empieza a juntar sellos. Si lo dejás vacío, se guarda solo el nombre.</div></div>
       <div id="b-premio"></div>
       <button class="go" id="b-save">Guardar venta</button><div id="b-vmsg"></div>
     </div>
@@ -392,16 +393,17 @@ function bPremio(){
   else if(c===7)p.innerHTML='<div class="premio">Este es su sello 8: el corte es GRATIS. Podés poner monto 0.</div>';
 }
 function bElegirCli(c){
-  VCLI=c;hide('b-clilist');hide('b-cli');el('b-cli').value='';
+  VCLI=c;hide('b-clilist');hide('b-cli');el('b-cli').value='';el('b-clitel').value='';hide('b-wtel');
   el('b-clisel').innerHTML='<button class="sec" id="b-clix">Cambiar</button><b>'+esc(c.nombre)+'</b>'+(c.tel?' <span class="muted">··'+esc(c.tel)+'</span>':'')+'<br><span class="muted">Tarjeta: '+c.cortes+' de 8 sellos</span>';
   show('b-clisel');el('b-clix').onclick=bSinCli;bPremio();
 }
-function bSinCli(){VCLI=null;hide('b-clisel');show('b-cli');el('b-premio').innerHTML='';}
+function bSinCli(){VCLI=null;hide('b-clisel');show('b-cli');el('b-premio').innerHTML='';bTel();}
+function bTel(){var ver=!VCLI&&V.tipo==='Servicio'&&el('b-cli').value.trim().length>=2;el('b-wtel').classList.toggle('hidden',!ver);if(!ver&&!VCLI)el('b-clitel').value='';}
 function bBuscarCli(){
   var q=el('b-cli').value.trim().toLowerCase(),l=el('b-clilist');
-  if(q.length<2){hide('b-clilist');return;}
+  bTel();if(q.length<2){hide('b-clilist');return;}
   var r=CLIS.filter(function(c){return c.nombre.toLowerCase().indexOf(q)>=0||(c.tel&&c.tel.indexOf(q)>=0);}).slice(0,12);
-  l.innerHTML=r.map(function(c,i){return '<div data-i="'+i+'"><b>'+esc(c.nombre)+'</b> <span class="muted">'+(c.tel?'··'+esc(c.tel)+' · ':'')+c.cortes+'/8 sellos</span></div>';}).join('')||'<div class="muted">No está en la lista. Se guarda solo el nombre (sin sello).</div>';
+  l.innerHTML=r.map(function(c,i){return '<div data-i="'+i+'"><b>'+esc(c.nombre)+'</b> <span class="muted">'+(c.tel?'··'+esc(c.tel)+' · ':'')+c.cortes+'/8 sellos</span></div>';}).join('')||'<div class="muted">No está en la lista. Poné su WhatsApp abajo para guardarlo y sumarle el sello.</div>';
   Array.prototype.forEach.call(l.querySelectorAll('[data-i]'),function(x){x.onclick=function(){bElegirCli(r[Number(x.getAttribute('data-i'))]);};});
   show('b-clilist');
 }
@@ -409,7 +411,7 @@ function bMostrarApp(d){tarjeta('b-tc',null,false);hide('b-login');show('b-app')
 function bSalir(){BS=null;localStorage.removeItem('offB');el('b-pass').value='';hide('b-app');hide('b-ref');hide('b-out');show('b-login');el('b-title').textContent='BARBEROS';}
 function initBarberos(){
   if(!bInit){bInit=true;
-    opts('b-tipo',['Servicio','Producto'],V,'tipo',function(){el('b-wserv').classList.toggle('hidden',V.tipo!=='Servicio');el('b-wprod').classList.toggle('hidden',V.tipo!=='Producto');bPremio();});
+    opts('b-tipo',['Servicio','Producto'],V,'tipo',function(){el('b-wserv').classList.toggle('hidden',V.tipo!=='Servicio');el('b-wprod').classList.toggle('hidden',V.tipo!=='Producto');bPremio();bTel();});
     el('b-cli').oninput=bBuscarCli;
     el('b-prev').onclick=function(){bFecha=shift(bFecha,-1);bRef();};
     el('b-next').onclick=function(){bFecha=shift(bFecha,1);bRef();};
@@ -431,8 +433,8 @@ function initBarberos(){
       if(gratis&&monto==='')monto='0';
       if(!(Number(monto)>0)&&!(gratis&&monto==='0')){msg('b-vmsg','Poné el monto cobrado.');return;}
       el('b-save').disabled=true;
-      bcall({accion:'venta',tipo:V.tipo,servicio:V.servicio,producto:el('b-prod').value,monto:monto,propina:el('b-prop').value.replace(/[^0-9]/g,''),metodo:V.metodo,cliente:VCLI?VCLI.nombre:el('b-cli').value,cliente_id:VCLI&&V.tipo==='Servicio'?VCLI.id:''})
-      .then(function(d){el('b-save').disabled=false;if(!d.ok){msg('b-vmsg',d.error||'No se pudo guardar.');return;}var conSello=VCLI&&V.tipo==='Servicio';var nom=VCLI&&VCLI.nombre;VCLI=null;bSinCli();bPintar(d);msg('b-vmsg','Venta guardada.'+(conSello?' Sello sumado a la tarjeta de '+nom+'.':''),true);['b-monto','b-prop','b-cli','b-prod'].forEach(function(i){el(i).value='';});hide('b-clilist');})
+      bcall({accion:'venta',tipo:V.tipo,servicio:V.servicio,producto:el('b-prod').value,monto:monto,propina:el('b-prop').value.replace(/[^0-9]/g,''),metodo:V.metodo,cliente:VCLI?VCLI.nombre:el('b-cli').value,cliente_id:VCLI&&V.tipo==='Servicio'?VCLI.id:'',cliente_tel:!VCLI&&V.tipo==='Servicio'?el('b-clitel').value:''})
+      .then(function(d){el('b-save').disabled=false;if(!d.ok){msg('b-vmsg',d.error||'No se pudo guardar.');return;}var telN=!VCLI&&V.tipo==='Servicio'&&el('b-clitel').value.replace(/[^0-9]/g,'').length>=8;var conSello=(VCLI&&V.tipo==='Servicio')||telN;var nom=VCLI?VCLI.nombre:el('b-cli').value.trim();VCLI=null;bSinCli();bPintar(d);msg('b-vmsg','Venta guardada.'+(conSello?' Sello sumado a la tarjeta de '+nom+'.':''),true);['b-monto','b-prop','b-cli','b-prod','b-clitel'].forEach(function(i){el(i).value='';});hide('b-clilist');bTel();})
       .catch(function(){el('b-save').disabled=false;msg('b-vmsg','Error de conexión. Intentá de nuevo.');});};
     el('b-psave').onclick=function(){el('b-psave').disabled=true;msg('b-pmsg','');
       bcall({accion:'perfil',descripcion:el('b-desc').value}).then(function(d){el('b-psave').disabled=false;if(!d.ok){msg('b-pmsg',d.error||'No se pudo guardar.');return;}bPintar(d);msg('b-pmsg','Descripción guardada.',true);})
