@@ -380,7 +380,7 @@ function bAgenda(d){
   for(var h=hi;h<hf;h++){
     var t=ts.filter(function(x){return parseInt(x.hora,10)===h;}),pas=d.fecha_cal<hoy||(d.fecha_cal===hoy&&h<ahora);
     var hh=String(h).padStart(2,'0')+':00',cls='ag-h'+(d.fecha_cal===hoy&&h===ahora?' now':'');
-    if(t.length){html+='<div class="'+cls+'"><div class="h">'+hh+'</div><div>'+t.map(function(x){return '<div class="s t'+(pas?' pas':'')+'"><b>'+esc(x.cliente)+'</b><br>'+esc(x.servicio)+(x.telefono?' · <a href="https://wa.me/'+esc(x.telefono)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>';}).join('')+'</div></div>';html=html.replace('<div><div class="s t','<div style="flex:1;display:grid;gap:4px"><div class="s t');}
+    if(t.length){html+='<div class="'+cls+'"><div class="h">'+hh+'</div><div>'+t.map(function(x){return '<div class="s t'+(pas?' pas':'')+'"><b>'+esc(x.cliente)+'</b>'+(x.premio?' <span style="background:#7ED321;color:#000;border-radius:8px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:4px">'+(x.premio==='GRATIS'?'Corte GRATIS':'30% OFF')+'</span>':'')+'<br>'+esc(x.servicio)+(x.telefono?' · <a href="https://wa.me/'+esc(x.telefono)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>';}).join('')+'</div></div>';html=html.replace('<div><div class="s t','<div style="flex:1;display:grid;gap:4px"><div class="s t');}
     else{libres++;html+='<div class="'+cls+'"><div class="h">'+hh+'</div><div class="s'+(pas?' pas':'')+'">Libre</div></div>';}
   }
   el('b-turnos').innerHTML=html||'<div class="muted">Sin horarios.</div>';
