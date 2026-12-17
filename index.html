@@ -91,6 +91,42 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 5px;t
 .ed-btn{background:#1b1b1b;color:var(--g);border:1px solid #333;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:13px;white-space:nowrap}
 button.del{display:block;width:100%;margin-top:10px;padding:13px;border-radius:11px;border:1px solid #a33;background:transparent;color:#ff8a8a;font-size:15px;font-weight:bold;cursor:pointer}
 .hidden{display:none!important}
+/* tarjeta de sellos */
+.tc-wrap{perspective:1200px;width:100%;max-width:340px;margin:0 auto 16px}
+.tc{position:relative;width:100%;aspect-ratio:3/2;transform-style:preserve-3d;animation:girar 10s linear infinite}
+.tc.quieta{animation:none;transition:transform .8s}
+.tc.quieta.dorso{transform:rotateY(180deg)}
+@keyframes girar{0%,30%{transform:rotateY(0)}50%,80%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.tc-f,.tc-b{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid #2c4a12;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 22px rgba(126,211,33,.18);background:radial-gradient(ellipse at 0 0,#3c6a12 0,transparent 32%),radial-gradient(ellipse at 100% 100%,#3c6a12 0,transparent 32%),radial-gradient(ellipse at 100% 0,#22380c 0,transparent 26%),radial-gradient(ellipse at 0 100%,#22380c 0,transparent 26%),#070b05}
+.tc-f{display:flex;align-items:center;justify-content:center}
+.tc-f img{width:62%;max-height:70%;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+.tc-b{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6% 7%}
+.tc-b .tt{font-weight:900;letter-spacing:4px;color:var(--g);font-size:13px;margin-bottom:8%}
+.tc-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6% 5%;width:100%}
+.st{aspect-ratio:1;border:2px solid var(--g);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#cfcfcf;font-weight:800;font-size:15px;line-height:1}
+.st small{font-size:9px;color:#777;margin-top:2px;font-weight:600}
+.st.pr{background:var(--g);color:#000;font-size:13px}.st.pr small{color:#000;font-size:8px;font-weight:900}
+.st.ok{background:#0e1a06;box-shadow:inset 0 0 0 3px var(--g)}
+.st.ok::after{content:'✂';color:var(--g);font-size:16px;margin-top:2px}
+.st.ok small{display:none}
+.st.pr.ok{background:#fff;color:#000}.st.pr.ok::after{color:#000}
+.tc-b .pie{margin-top:7%;border:1px solid var(--g);border-radius:6px;padding:4px 8px;font-size:9px;letter-spacing:1px;color:#ddd}
+.tc-info{text-align:center;color:#ddd;margin-top:-4px}
+.tc-info b{color:var(--g)}
+.premio{background:var(--g);color:#000;border-radius:11px;padding:12px;font-weight:bold;margin:8px 0;text-align:center}
+.cli-sel{margin:6px 0 10px;padding:10px;border:1px solid var(--g);border-radius:10px;background:#0e1a06;font-size:14px}
+.cli-sel button{float:right}
+.cli-list{max-height:220px;overflow-y:auto;border:1px solid #333;border-radius:9px;margin:-6px 0 12px}
+.cli-list div{padding:11px;border-bottom:1px solid #222;cursor:pointer}.cli-list div:active{background:#1c3a22}
+/* agenda */
+.ag{display:grid;gap:6px}
+.ag-h{display:flex;gap:10px;align-items:stretch}
+.ag-h .h{width:52px;flex:none;color:var(--g);font-weight:bold;padding-top:10px;font-size:14px}
+.ag-h .s{flex:1;border-radius:10px;padding:10px 12px;background:#101010;border:1px dashed #2a2a2a;color:#666;font-size:13px}
+.ag-h .s.t{background:#14240a;border:1px solid var(--g);color:#eee}
+.ag-h .s.t b{color:#fff;font-size:15px}
+.ag-h .s.pas{opacity:.55}
+.ag-h.now .h{color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -100,7 +136,9 @@ button.del{display:block;width:100%;margin-top:10px;padding:13px;border-radius:1
 <section id="v-home">
   <img class="logo" id="home-logo" src="logo.jpg" alt="OFFStudio">
   <h2>OFFSTUDIO</h2><p>Barbería · Palermo y Córdoba</p>
+  <div class="tc-wrap" id="home-tc" style="margin-top:6px"></div>
   <button class="big main" data-go="reservar" style="animation-delay:.35s">Reservar turno<small>Elegí sucursal, barbero y horario</small></button>
+  <button class="big" data-go="tarjeta" style="animation-delay:.45s">Mi tarjeta de sellos<small>Cada 4 cortes 30% OFF · el 8º es gratis</small></button>
   <div class="links"><a class="soc" href="https://www.instagram.com/off.studiooo/" target="_blank" rel="noopener">Instagram</a><a class="soc" href="https://wa.me/5491178128919" target="_blank" rel="noopener">WhatsApp</a><a class="soc" href="https://www.youtube.com/@OFFStudioo" target="_blank" rel="noopener">YouTube</a><a class="soc" href="https://www.tiktok.com/@offstudiooo" target="_blank" rel="noopener">TikTok</a></div>
   <div id="equipo" class="hidden" style="width:100%;margin-top:22px">
     <div class="muted" style="margin-bottom:10px">Acceso equipo</div>
@@ -134,6 +172,19 @@ button.del{display:block;width:100%;margin-top:10px;padding:13px;border-radius:1
   <a class="wa" href="https://wa.me/5491178128919?text=Hola%20OFFStudio%2C%20quer%C3%ADa%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.2c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4 0-5.8 4.8-10.5 10.6-10.5s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
 </section>
 
+<!-- TARJETA -->
+<section id="v-tarjeta" class="hidden">
+  <div class="bar"><button class="back" data-go="home">‹</button><img src="logo.jpg" alt=""><h1>MI TARJETA</h1></div>
+  <main>
+    <div class="tc-wrap" id="t-tc"></div>
+    <div id="t-info" class="tc-info"></div>
+    <div class="card"><h2>Consultá tus sellos</h2>
+      <div class="muted">Cada servicio (corte, barba o corte + barba) suma un sello. En el 4º tenés 30% OFF y el 8º corte es gratis.</div>
+      <label style="display:block;margin-top:10px">Tu WhatsApp (el que usaste para reservar)</label><input id="t-tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 11 1234 5678">
+      <button class="go" id="t-ok">Ver mi tarjeta</button><div id="t-msg"></div></div>
+  </main>
+</section>
+
 <!-- BARBEROS -->
 <section id="v-barberos" class="hidden">
   <div class="bar"><button class="back" data-go="home">‹</button><img src="logo.jpg" alt=""><h1 id="b-title">BARBEROS</h1><button class="sec hidden" id="b-ref">↻</button><button class="sec hidden" id="b-out">Salir</button></div>
@@ -142,6 +193,7 @@ button.del{display:block;width:100%;margin-top:10px;padding:13px;border-radius:1
     <label>Contraseña</label><input id="b-pass" type="password" autocomplete="current-password">
     <button class="go" id="b-enter">Entrar</button><div id="b-lmsg"></div></div></div>
   <main id="b-app" class="hidden">
+    <div class="tc-wrap" id="b-tc"></div>
     <div class="kpis">
       <div class="kpi"><span>Facturaste hoy</span><b id="b-df">$0</b><em id="b-dc"></em></div>
       <div class="kpi big2"><span>Ganás hoy</span><b id="b-dg">$0</b><em id="b-dp"></em></div>
@@ -155,11 +207,18 @@ button.del{display:block;width:100%;margin-top:10px;padding:13px;border-radius:1
       <div class="row2"><div><label>Monto cobrado ($)</label><input id="b-monto" inputmode="numeric" placeholder="Ej: 10000"></div>
       <div><label>Propina ($, opcional)</label><input id="b-prop" inputmode="numeric"></div></div>
       <label>Método de pago</label><div class="opts" id="b-met"></div>
-      <label>Cliente (opcional)</label><input id="b-cli" placeholder="Nombre del cliente">
+      <label>Cliente (para sumar sello en la tarjeta)</label>
+      <div id="b-clisel" class="cli-sel hidden"></div>
+      <input id="b-cli" placeholder="Buscá por nombre o últimos números del teléfono" autocomplete="off">
+      <div id="b-clilist" class="cli-list hidden"></div>
+      <div id="b-premio"></div>
       <button class="go" id="b-save">Guardar venta</button><div id="b-vmsg"></div>
     </div>
     <div class="card"><h2>Ventas de hoy</h2><div id="b-ventas" class="wrap"></div></div>
-    <div class="card"><h2>Turnos reservados hoy</h2><div id="b-turnos" class="wrap"></div></div>
+    <div class="card"><h2>Mi agenda</h2>
+      <div class="datenav"><button class="sec" id="b-prev">‹</button><input type="date" id="b-fecha"><button class="sec" id="b-next">›</button><button class="sec" id="b-hoy">Hoy</button></div>
+      <div class="muted" id="b-ftxt" style="margin-bottom:10px"></div>
+      <div id="b-turnos" class="ag"></div></div>
     <div class="card"><h2>Semana anterior</h2><div id="b-ant"></div></div>
     <div class="card"><h2>Mi perfil</h2><div class="muted">Tu descripción aparece cuando un cliente te elige para reservar.</div>
       <textarea id="b-desc" rows="4" maxlength="300" placeholder="Ej: Especialista en fades y diseños."></textarea>
@@ -175,6 +234,7 @@ button.del{display:block;width:100%;margin-top:10px;padding:13px;border-radius:1
     <label>Contraseña</label><input id="d-pass" type="password" autocomplete="current-password">
     <button class="go" id="d-enter">Entrar</button><div id="d-lmsg"></div></div></div>
   <main id="d-app" class="hidden">
+    <div class="tc-wrap" id="d-tc"></div>
     <div class="datenav"><button class="sec" id="d-prev">‹</button><input type="date" id="d-fecha"><button class="sec" id="d-next">›</button><button class="sec" id="d-hoy">Hoy</button></div>
     <div class="muted" id="d-ftxt" style="margin-bottom:10px"></div>
     <div class="card"><h2>Sucursal</h2><div class="opts" id="d-sucsel"></div></div>
@@ -224,8 +284,8 @@ function post(path,data){return fetch(BASE+path,{method:'POST',body:new URLSearc
 function table(head,rows){if(!rows.length)return '';return '<table><tr>'+head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table>';}
 
 /* ---------- navegación ---------- */
-var VIEWS=['home','reservar','barberos','duenos'];
-function go(v){if(VIEWS.indexOf(v)<0)v='home';VIEWS.forEach(function(x){el('v-'+x).classList.toggle('hidden',x!==v);});window.scrollTo(0,0);if(v==='reservar')initReservar();if(v==='barberos')initBarberos();if(v==='duenos')initDuenos();}
+var VIEWS=['home','reservar','tarjeta','barberos','duenos'];
+function go(v){if(VIEWS.indexOf(v)<0)v='home';VIEWS.forEach(function(x){el('v-'+x).classList.toggle('hidden',x!==v);});window.scrollTo(0,0);if(v==='reservar')initReservar();if(v==='barberos')initBarberos();if(v==='duenos')initDuenos();if(v==='tarjeta')initTarjeta();}
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-go');if(location.hash!=='#'+v)location.hash=v;else go(v);});});
 window.addEventListener('hashchange',function(){go(location.hash.slice(1)||'home');});
 
@@ -269,9 +329,35 @@ function initReservar(){
   };
 }
 
+/* ---------- TARJETA ---------- */
+function tarjeta(cont,cortes,quieta){
+  var n=cortes==null?-1:Number(cortes),g='';
+  for(var i=1;i<=8;i++){var pr=i===4||i===8,ok=n>=i;
+    g+='<div class="st'+(pr?' pr':'')+(ok?' ok':'')+'">'+i+(i===4?'<small>30% OFF</small>':i===8?'<small>GRATIS</small>':'<small>✂</small>')+'</div>';}
+  el(cont).innerHTML='<div class="tc'+(quieta?' quieta':'')+'"><div class="tc-f"><img src="rain.png" alt="OFFStudio"></div><div class="tc-b"><div class="tt">OFFSTUDIO · BARBER</div><div class="tc-g">'+g+'</div><div class="pie">TU PRÓXIMO CORTE, <b>POR NUESTRA CUENTA</b></div></div></div>';
+  if(quieta){var c=el(cont).firstChild;setTimeout(function(){c.classList.add('dorso');},400);c.onclick=function(){c.classList.toggle('dorso');};}
+}
+var tInit=false;
+function initTarjeta(){
+  if(tInit)return;tInit=true;
+  tarjeta('t-tc',null,false);
+  var t=localStorage.getItem('offTel');if(t)el('t-tel').value=t;
+  var ver=function(){var tel=el('t-tel').value.trim();msg('t-msg','');
+    if(tel.replace(/[^0-9]/g,'').length<8){msg('t-msg','Escribí tu WhatsApp con código de área.');return;}
+    el('t-ok').disabled=true;
+    fetch(BASE+'offstudio-tarjeta?'+new URLSearchParams({tel:tel})).then(function(r){return r.json();}).then(function(d){el('t-ok').disabled=false;
+      if(!d.ok){msg('t-msg',d.error||'No encontramos tu tarjeta.');el('t-info').innerHTML='';tarjeta('t-tc',null,false);return;}
+      localStorage.setItem('offTel',tel);tarjeta('t-tc',d.cortes,true);
+      el('t-info').innerHTML='Hola <b>'+esc(d.nombre)+'</b>, tenés <b>'+d.cortes+' de 8</b> sellos.'+(d.premio?'<div class="premio">'+esc(d.premio)+'</div>':'<div class="muted">Te faltan '+(d.cortes<3?(3-d.cortes)+' para el 30% OFF y ':'')+(7-d.cortes)+' para tu corte gratis.</div>');
+    }).catch(function(){el('t-ok').disabled=false;msg('t-msg','Error de conexión. Intentá de nuevo.');});};
+  el('t-ok').onclick=ver;el('t-tel').onkeydown=function(e){if(e.key==='Enter')ver();};
+}
+
 /* ---------- BARBEROS ---------- */
 var BS=JSON.parse(localStorage.getItem('offB')||'null'),V={tipo:'Servicio',servicio:'Corte',metodo:'Efectivo'},bInit=false;
-function bcall(data){data.usuario=BS.u;data.clave=BS.p;return post('offstudio-barberos-api',data);}
+var bFecha=today(),CLIS=[],VCLI=null;
+function bcall(data){data.usuario=BS.u;data.clave=BS.p;data.fecha=bFecha;return post('offstudio-barberos-api',data);}
+function bRef(){return bcall({accion:'resumen'}).then(function(d){if(d.ok)bPintar(d);return d;});}
 function bPintar(d){
   var b=d.barbero||{};
   el('b-title').innerHTML='HOLA, '+esc(String(b.nombre||'').toUpperCase())+'<small>'+esc(b.sucursal)+' · '+esc(b.comision)+'% servicios · '+esc(b.comision_productos==null?10:b.comision_productos)+'% productos</small>';
@@ -280,15 +366,55 @@ function bPintar(d){
   el('b-sf').textContent=money(d.sem.facturado);el('b-sc').textContent=d.semana_texto;
   el('b-sg').textContent=money(d.sem.cobra);el('b-sp').textContent=money(d.sem.comision)+' comisión + '+money(d.sem.propinas)+' propinas';
   el('b-ventas').innerHTML=table(['Detalle','Cliente','Pago','Monto','Propina'],d.ventas_hoy.map(function(v){return [esc(v.servicio),esc(v.cliente),esc(v.metodo),money(v.monto),money(v.propina)];}))||'<div class="muted">Todavía no cargaste ventas hoy.</div>';
-  el('b-turnos').innerHTML=table(['Hora','Cliente','Servicio','WhatsApp'],d.turnos_hoy.map(function(x){return [esc(x.hora),esc(x.cliente),esc(x.servicio),x.telefono?'<a href="https://wa.me/'+esc(x.telefono)+'" target="_blank" rel="noopener">'+esc(x.telefono)+'</a>':''];}))||'<div class="muted">No tenés turnos reservados para hoy.</div>';
+  bAgenda(d);CLIS=d.clientes||[];
+  if(VCLI){var f=CLIS.filter(function(c){return c.id===VCLI.id;})[0];if(f)bElegirCli(f);}
   el('b-ant').innerHTML='<div class="muted">'+esc(d.semana_anterior_texto)+'</div>'+table(['',''],[['Facturado',money(d.semAnt.facturado)],['Comisión',money(d.semAnt.comision)],['Propinas',money(d.semAnt.propinas)],['<b>Total cobrado</b>','<b>'+money(d.semAnt.cobra)+'</b>']]);
   if(document.activeElement!==el('b-desc'))el('b-desc').value=b.descripcion||'';
 }
-function bMostrarApp(d){hide('b-login');show('b-app');show('b-ref');show('b-out');bPintar(d);}
+function bAgenda(d){
+  var ts=d.turnos_dia||[],hi=Number(d.hora_inicio||10),hf=Number(d.hora_fin||20),hoy=today(),ahora=new Date().getHours(),html='',libres=0;
+  ts.forEach(function(t){var h=parseInt(t.hora,10);if(h<hi)hi=h;if(h>=hf)hf=h+1;});
+  el('b-fecha').value=d.fecha_cal||bFecha;
+  el('b-ftxt').textContent=(d.fecha_cal===hoy?'Hoy · ':'')+(d.fecha_cal_texto||'')+' · '+ts.length+(ts.length===1?' turno':' turnos');
+  for(var h=hi;h<hf;h++){
+    var t=ts.filter(function(x){return parseInt(x.hora,10)===h;}),pas=d.fecha_cal<hoy||(d.fecha_cal===hoy&&h<ahora);
+    var hh=String(h).padStart(2,'0')+':00',cls='ag-h'+(d.fecha_cal===hoy&&h===ahora?' now':'');
+    if(t.length){html+='<div class="'+cls+'"><div class="h">'+hh+'</div><div>'+t.map(function(x){return '<div class="s t'+(pas?' pas':'')+'"><b>'+esc(x.cliente)+'</b><br>'+esc(x.servicio)+(x.telefono?' · <a href="https://wa.me/'+esc(x.telefono)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>';}).join('')+'</div></div>';html=html.replace('<div><div class="s t','<div style="flex:1;display:grid;gap:4px"><div class="s t');}
+    else{libres++;html+='<div class="'+cls+'"><div class="h">'+hh+'</div><div class="s'+(pas?' pas':'')+'">Libre</div></div>';}
+  }
+  el('b-turnos').innerHTML=html||'<div class="muted">Sin horarios.</div>';
+}
+function bPremio(){
+  var p=el('b-premio');p.innerHTML='';
+  if(!VCLI||V.tipo!=='Servicio')return;
+  var c=VCLI.cortes;
+  if(c===3)p.innerHTML='<div class="premio">Este es su sello 4: tiene 30% de descuento.</div>';
+  else if(c===7)p.innerHTML='<div class="premio">Este es su sello 8: el corte es GRATIS. Podés poner monto 0.</div>';
+}
+function bElegirCli(c){
+  VCLI=c;hide('b-clilist');hide('b-cli');el('b-cli').value='';
+  el('b-clisel').innerHTML='<button class="sec" id="b-clix">Cambiar</button><b>'+esc(c.nombre)+'</b>'+(c.tel?' <span class="muted">··'+esc(c.tel)+'</span>':'')+'<br><span class="muted">Tarjeta: '+c.cortes+' de 8 sellos</span>';
+  show('b-clisel');el('b-clix').onclick=bSinCli;bPremio();
+}
+function bSinCli(){VCLI=null;hide('b-clisel');show('b-cli');el('b-premio').innerHTML='';}
+function bBuscarCli(){
+  var q=el('b-cli').value.trim().toLowerCase(),l=el('b-clilist');
+  if(q.length<2){hide('b-clilist');return;}
+  var r=CLIS.filter(function(c){return c.nombre.toLowerCase().indexOf(q)>=0||(c.tel&&c.tel.indexOf(q)>=0);}).slice(0,12);
+  l.innerHTML=r.map(function(c,i){return '<div data-i="'+i+'"><b>'+esc(c.nombre)+'</b> <span class="muted">'+(c.tel?'··'+esc(c.tel)+' · ':'')+c.cortes+'/8 sellos</span></div>';}).join('')||'<div class="muted">No está en la lista. Se guarda solo el nombre (sin sello).</div>';
+  Array.prototype.forEach.call(l.querySelectorAll('[data-i]'),function(x){x.onclick=function(){bElegirCli(r[Number(x.getAttribute('data-i'))]);};});
+  show('b-clilist');
+}
+function bMostrarApp(d){tarjeta('b-tc',null,false);hide('b-login');show('b-app');show('b-ref');show('b-out');bPintar(d);}
 function bSalir(){BS=null;localStorage.removeItem('offB');el('b-pass').value='';hide('b-app');hide('b-ref');hide('b-out');show('b-login');el('b-title').textContent='BARBEROS';}
 function initBarberos(){
   if(!bInit){bInit=true;
-    opts('b-tipo',['Servicio','Producto'],V,'tipo',function(){el('b-wserv').classList.toggle('hidden',V.tipo!=='Servicio');el('b-wprod').classList.toggle('hidden',V.tipo!=='Producto');});
+    opts('b-tipo',['Servicio','Producto'],V,'tipo',function(){el('b-wserv').classList.toggle('hidden',V.tipo!=='Servicio');el('b-wprod').classList.toggle('hidden',V.tipo!=='Producto');bPremio();});
+    el('b-cli').oninput=bBuscarCli;
+    el('b-prev').onclick=function(){bFecha=shift(bFecha,-1);bRef();};
+    el('b-next').onclick=function(){bFecha=shift(bFecha,1);bRef();};
+    el('b-hoy').onclick=function(){bFecha=today();bRef();};
+    el('b-fecha').onchange=function(){if(el('b-fecha').value){bFecha=el('b-fecha').value;bRef();}};
     opts('b-serv',SERV,V,'servicio');opts('b-met',['Efectivo','Transferencia','Tarjeta'],V,'metodo');
     var entrar=function(){var u=el('b-user').value.trim().toLowerCase(),p=el('b-pass').value.trim();msg('b-lmsg','');
       if(!u||!p){msg('b-lmsg','Completá usuario y contraseña.');return;}
@@ -297,14 +423,16 @@ function initBarberos(){
       .catch(function(){el('b-enter').disabled=false;BS=null;msg('b-lmsg','Error de conexión.');});};
     el('b-enter').onclick=entrar;el('b-pass').onkeydown=function(e){if(e.key==='Enter')entrar();};
     el('b-out').onclick=bSalir;
-    el('b-ref').onclick=function(){bcall({accion:'resumen'}).then(function(d){if(d.ok)bPintar(d);});};
+    el('b-ref').onclick=bRef;
     el('b-save').onclick=function(){msg('b-vmsg','');
       var monto=el('b-monto').value.replace(/[^0-9]/g,'');
       if(V.tipo==='Producto'&&!el('b-prod').value.trim()){msg('b-vmsg','Escribí qué producto vendiste.');return;}
-      if(!(Number(monto)>0)){msg('b-vmsg','Poné el monto cobrado.');return;}
+      var gratis=VCLI&&V.tipo==='Servicio'&&VCLI.cortes===7;
+      if(gratis&&monto==='')monto='0';
+      if(!(Number(monto)>0)&&!(gratis&&monto==='0')){msg('b-vmsg','Poné el monto cobrado.');return;}
       el('b-save').disabled=true;
-      bcall({accion:'venta',tipo:V.tipo,servicio:V.servicio,producto:el('b-prod').value,monto:monto,propina:el('b-prop').value.replace(/[^0-9]/g,''),metodo:V.metodo,cliente:el('b-cli').value})
-      .then(function(d){el('b-save').disabled=false;if(!d.ok){msg('b-vmsg',d.error||'No se pudo guardar.');return;}bPintar(d);msg('b-vmsg','Venta guardada.',true);['b-monto','b-prop','b-cli','b-prod'].forEach(function(i){el(i).value='';});})
+      bcall({accion:'venta',tipo:V.tipo,servicio:V.servicio,producto:el('b-prod').value,monto:monto,propina:el('b-prop').value.replace(/[^0-9]/g,''),metodo:V.metodo,cliente:VCLI?VCLI.nombre:el('b-cli').value,cliente_id:VCLI&&V.tipo==='Servicio'?VCLI.id:''})
+      .then(function(d){el('b-save').disabled=false;if(!d.ok){msg('b-vmsg',d.error||'No se pudo guardar.');return;}var conSello=VCLI&&V.tipo==='Servicio';var nom=VCLI&&VCLI.nombre;VCLI=null;bSinCli();bPintar(d);msg('b-vmsg','Venta guardada.'+(conSello?' Sello sumado a la tarjeta de '+nom+'.':''),true);['b-monto','b-prop','b-cli','b-prod'].forEach(function(i){el(i).value='';});hide('b-clilist');})
       .catch(function(){el('b-save').disabled=false;msg('b-vmsg','Error de conexión. Intentá de nuevo.');});};
     el('b-psave').onclick=function(){el('b-psave').disabled=true;msg('b-pmsg','');
       bcall({accion:'perfil',descripcion:el('b-desc').value}).then(function(d){el('b-psave').disabled=false;if(!d.ok){msg('b-pmsg',d.error||'No se pudo guardar.');return;}bPintar(d);msg('b-pmsg','Descripción guardada.',true);})
@@ -405,14 +533,14 @@ function initEditor(){
     dAccion({accion:'borrar',id:ED.id}).then(edListo).catch(function(){edListo(null);msg('ed-msg','Error de conexión.');});
   };
 }
-function dCargar(){dcall().then(function(d){if(!d.ok){dSalir();msg('d-lmsg',d.error);return;}hide('d-login');show('d-app');show('d-out');dPintar(d);}).catch(function(){msg('d-lmsg','Error de conexión.');});}
+function dCargar(){dcall().then(function(d){if(!d.ok){dSalir();msg('d-lmsg',d.error);return;}if(!el('d-tc').firstChild)tarjeta('d-tc',null,false);hide('d-login');show('d-app');show('d-out');dPintar(d);}).catch(function(){msg('d-lmsg','Error de conexión.');});}
 function dSalir(){DS=null;localStorage.removeItem('offD');el('d-pass').value='';hide('d-app');hide('d-out');show('d-login');el('d-title').textContent='DUEÑOS';}
 function initDuenos(){
   if(!dInit){dInit=true;initEditor();
     var entrar=function(){var u=el('d-user').value.trim().toLowerCase(),p=el('d-pass').value.trim();msg('d-lmsg','');
       if(!u||!p){msg('d-lmsg','Completá usuario y contraseña.');return;}
       el('d-enter').disabled=true;DS={u:u,p:p};
-      dcall().then(function(d){el('d-enter').disabled=false;if(!d.ok){DS=null;msg('d-lmsg',d.error||'No se pudo entrar.');return;}localStorage.setItem('offD',JSON.stringify(DS));hide('d-login');show('d-app');show('d-out');dPintar(d);})
+      dcall().then(function(d){el('d-enter').disabled=false;if(!d.ok){DS=null;msg('d-lmsg',d.error||'No se pudo entrar.');return;}localStorage.setItem('offD',JSON.stringify(DS));if(!el('d-tc').firstChild)tarjeta('d-tc',null,false);hide('d-login');show('d-app');show('d-out');dPintar(d);})
       .catch(function(){el('d-enter').disabled=false;DS=null;msg('d-lmsg','Error de conexión.');});};
     el('d-enter').onclick=entrar;el('d-pass').onkeydown=function(e){if(e.key==='Enter')entrar();};
     el('d-out').onclick=dSalir;
@@ -451,6 +579,7 @@ var standalone=window.matchMedia('(display-mode: standalone)').matches||navigato
 if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone)show('ios-hint');
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 
+tarjeta('home-tc',null,false);
 go(location.hash.slice(1)||'home');
 </script>
 </body></html>
